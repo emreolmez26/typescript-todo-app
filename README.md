@@ -1,69 +1,108 @@
-# React + TypeScript + Vite
+# Redux Toolkit + TypeScript Todo Uygulaması
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Modern web teknolojileri kullanılarak geliştirilmiş, tam özellikli todo uygulaması.
 
-Currently, two official plugins are available:
+## 🚀 Özellikler
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ✅ **Todo Ekleme**: Yeni görevler oluşturma
+- ✏️ **Inline Düzenleme**: Görevleri yerinde düzenleme
+- ❌ **Todo Silme**: İstenmeyen görevleri kaldırma
+- 💾 **State Yönetimi**: Redux Toolkit ile merkezi veri yönetimi
+- 🔒 **Tip Güvenliği**: TypeScript ile tam tip koruması
 
-## Expanding the ESLint configuration
+## 🛠️ Teknolojiler
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 18** - Modern React hooks
+- **TypeScript** - Tip güvenliği ve geliştirici deneyimi
+- **Redux Toolkit** - Basitleştirilmiş Redux state yönetimi
+- **React Icons** - Modern ikon kütüphanesi
+- **Vite** - Hızlı geliştirme ortamı
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 Kurulum
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+```bash
+# Repository'yi klonlayın
+git clone https://github.com/emreolmez26/typescript-todo-app.git
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Proje dizinine gidin
+cd typescript-todo-app
+
+# Bağımlılıkları yükleyin
+npm install
+
+# Geliştirme sunucusunu başlatın
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 Kullanım
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Todo Ekleme**: Üst kısımdaki input alanına görevinizi yazın ve Enter'a basın
+2. **Todo Düzenleme**: Herhangi bir görevin yanındaki ✏️ ikonuna tıklayın
+3. **Todo Silme**: Görevin yanındaki ❌ ikonuna tıklayın
+4. **Düzenlemeyi Kaydetme**: Düzenleme modundayken ✅ ikonuna tıklayın
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Proje Yapısı
+
 ```
+src/
+├── components/
+│   ├── Todo.tsx          # Tekil todo bileşeni
+│   └── TodoCreate.tsx    # Todo oluşturma bileşeni
+├── redux/
+│   └── todoSlice.tsx     # Redux Toolkit slice
+├── types/
+│   └── Types.ts          # TypeScript tip tanımları
+├── App.tsx               # Ana uygulama bileşeni
+└── main.tsx              # Uygulama giriş noktası
+```
+
+## 🔧 Redux Store Yapısı
+
+```typescript
+interface TodoInitialState {
+    todos: Todo[]
+}
+
+interface Todo {
+    id: number
+    content: string
+}
+```
+
+## 🎨 Bileşenler
+
+### Todo Component
+- Inline düzenleme özelliği
+- Silme ve güncelleme işlemleri
+- React Icons ile modern UI
+
+### TodoCreate Component
+- Yeni todo oluşturma formu
+- Form validasyonu
+- Redux dispatch entegrasyonu
+
+## 🔄 Redux Actions
+
+- `createTodo` - Yeni todo oluşturur
+- `removeTodo` - Todo'yu siler
+- `updateTodo` - Todo içeriğini günceller
+
+## 🤝 Katkıda Bulunma
+
+1. Fork yapın
+2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Add some amazing feature'`)
+4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
+5. Pull Request oluşturun
+
+## 📝 Lisans
+
+Bu proje MIT lisansı altında lisanslanmıştır.
+
+## 👨‍💻 Geliştirici
+
+**Emre Ölmez** - [GitHub](https://github.com/emreolmez26)
+
+---
+
+⭐ Bu projeyi beğendiyseniz star vermeyi unutmayın!
